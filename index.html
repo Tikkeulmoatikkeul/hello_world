@@ -1,100 +1,183 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>스크롤 메뉴 테스트</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
-        
-        /* 고정 네비게이션 */
-        .navbar {
-            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-            background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
-            padding: 1rem 0; box-shadow: 0 2px 20px rgba(0,0,0,0.1);
-        }
-        .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
-        .logo { font-weight: 700; font-size: 1.5rem; color: #1a1a2e; }
-        .nav-links { display: flex; list-style: none; gap: 2rem; }
-        .nav-link { 
-            text-decoration: none; color: #666; font-weight: 500; 
-            position: relative; transition: color 0.3s;
-        }
-        .nav-link::after {
-            content: ''; position: absolute; bottom: -5px; left: 0; 
-            width: 0; height: 2px; background: #ff6b6b; transition: width 0.3s;
-        }
-        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
-        .nav-link:hover, .nav-link.active { color: #ff6b6b !important; }
-        
-        /* 섹션들 */
-        section { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 80px 20px; }
-        #home { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
-        #level { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; }
-        #data { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; }
-        
-        /* 모바일 햄버거 */
-        .hamburger { display: none; flex-direction: column; cursor: pointer; gap: 4px; }
-        .hamburger span { width: 25px; height: 3px; background: #333; transition: 0.3s; }
-        @media (max-width: 768px) {
-            .hamburger { display: flex; }
-            .nav-links { position: fixed; top: 70px; left: -100%; width: 100%; height: calc(100vh - 70px); 
-                         background: white; flex-direction: column; justify-content: center; transition: 0.3s; }
-            .nav-links.active { left: 0; }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doellomdoel | Home</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background:#f4f5f7; color:#222; }
+
+    /* 고정 네비게이션 (파이썬 그라데이션 + 얇게) */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 0.6rem 0;
+      background: linear-gradient(90deg, #306998, #4B8BBE, #FFE873, #FFD43B);
+      color: #fff;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.15);
+      backdrop-filter: blur(6px);
+    }
+    .nav-container {
+      max-width: 1080px; margin: 0 auto;
+      padding: 0 1rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo { font-weight: 700; font-size: 1.4rem; color: #fff; text-decoration: none; }
+    .nav-links { display: flex; list-style: none; gap: 1.5rem; }
+    .nav-link {
+      text-decoration: none; color: #f5f5f5; font-weight: 500;
+      position: relative; font-size: 0.95rem;
+    }
+    .nav-link::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 2px; background:#ffe873; transition: width 0.3s;
+    }
+    .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+    .nav-link:hover, .nav-link.active { color:#ffffff; }
+
+    .nav-cta {
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      border: 2px solid #1b4332;
+      background:#fff;
+      color:#1b4332;
+      font-weight:600;
+      text-decoration:none;
+      font-size:0.9rem;
+    }
+
+    /* 레이아웃 */
+    main {
+      max-width: 800px;
+      margin: 110px auto 80px;
+      padding: 0 1.5rem 3rem;
+      background:#ffffff;
+      border-radius: 18px;
+      box-shadow: 0 16px 40px rgba(15,23,42,0.12);
+    }
+    h1 {
+      font-size: 2rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    .lead {
+      font-size: 0.98rem;
+      line-height: 1.9;
+      text-align: center;
+      margin-bottom: 1.8rem;
+    }
+    .paragraph { 
+      font-size: 0.95rem;
+      line-height: 1.9;
+      margin-bottom: 1.2rem;
+      text-align: center;
+    }
+    .emphasis { font-style: italic; }
+
+    .list-line {
+      font-size: 0.95rem;
+      line-height: 1.9;
+      text-align: center;
+      margin: 1.4rem 0;
+    }
+
+    .note {
+      font-size: 0.92rem;
+      line-height: 1.8;
+      text-align: center;
+      color:#444;
+    }
+
+    /* 버튼 */
+    .btn-wrap {
+      margin-top: 2.4rem;
+      display: flex;
+      justify-content: center;
+    }
+    .btn-primary {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:0.8rem 2.6rem;
+      border-radius:999px;
+      border:none;
+      background:#1b4332;
+      color:#fff;
+      font-weight:600;
+      font-size:0.95rem;
+      text-decoration:none;
+      box-shadow:0 10px 25px rgba(0,0,0,0.18);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+    }
+    .btn-primary:hover {
+      background:#163525;
+      transform: translateY(-1px);
+      box-shadow:0 14px 32px rgba(0,0,0,0.22);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display:none; }
+      main { margin: 96px 12px 40px; padding: 1.8rem 1.4rem 2.5rem; }
+      h1 { font-size: 1.6rem; }
+    }
+  </style>
 </head>
 <body>
-    <!-- 고정 네비게이션 -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="#" class="logo">Doellomdoel</a>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#home" class="nav-link active">Home</a></li>
-                <li><a href="#level" class="nav-link">Level</a></li>
-                <li><a href="#data" class="nav-link">Data</a></li>
-                <li><a href="#courses" class="nav-link">Courses</a></li>
-            </ul>
-            <div class="hamburger" id="hamburger">
-                <span></span><span></span><span></span>
-            </div>
-        </div>
-    </nav>
+  <!-- 고정 네비게이션 -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">Doellomdoel</a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link active">Home</a></li>
+        <li><a href="level.html" class="nav-link">Level</a></li>
+        <li><a href="data.html" class="nav-link">Data</a></li>
+        <li><a href="courses.html" class="nav-link">Courses</a></li>
+        <li><a href="tools.html" class="nav-link">Tools</a></li>
+        <li><a href="certificate.html" class="nav-link">Certificate</a></li>
+      </ul>
+      <a href="level.html" class="nav-cta">What is the Python?</a>
+    </div>
+  </nav>
 
-    <!-- 섹션들 -->
-    <section id="home"><h1>🏠 Home - Python 학습 시작</h1></section>
-    <section id="level"><h1>📊 Level Check</h1></section>
-    <section id="data"><h1>💾 Data Sources</h1></section>
-    <section id="courses"><h1>🎓 Courses</h1></section>
+  <!-- Home 메인 섹션 -->
+  <main>
+    <h1>Python 초심자를 위한 공간</h1>
 
-    <script>
-        // 부드러운 스크롤 + 현재 섹션 active
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault(); 
-                document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
-            });
-        });
+    <p class="lead">
+      인공지능, 머신러닝, 데이터 분석에 관심이 있으신가요?<br>
+      그렇다면 <strong>Python</strong>이 가장 적절한 프로그래밍 언어가 되겠군요.
+    </p>
 
-        // 스크롤시 현재 섹션 active 표시
-        window.addEventListener('scroll', () => {
-            let current = '';
-            document.querySelectorAll('section').forEach(section => {
-                const sectionTop = section.offsetTop;
-                if (scrollY >= sectionTop - 200) current = section.getAttribute('id');
-            });
-            document.querySelectorAll('.nav-link').forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href') === `#${current}`) link.classList.add('active');
-            });
-        });
+    <p class="paragraph">
+      우선 통계와 알고리즘 등 배경 지식과 코딩 실력 향상을 위한 연습이 필요합니다.<br>
+      다양한 프레임워크와 라이브러리 사용 경험, 오픈된 AI 모델 활용 경험도 중요하죠.
+    </p>
 
-        // 모바일 햄버거
-        document.getElementById('hamburger').addEventListener('click', () => {
-            document.getElementById('navLinks').classList.toggle('active');
-        });
-    </script>
+    <p class="paragraph emphasis">
+      혹시 “Hello World!”를 기대하셨나요?
+    </p>
+
+    <p class="paragraph">
+      이곳은 이전에 없던 새로운 강의자료를 제공하는 곳이 아닙니다.<br>
+      Python을 학습하는 데 있어 도움이 되는 정보를 정리하여<br>
+      한눈에 파악할 수 있도록 하고 있습니다.
+    </p>
+
+    <p class="list-line">
+      ❶ AI 활용 능력에 따른 학습 가이드라인 &nbsp;&nbsp; ❷ 오픈 데이터 소스 &nbsp;&nbsp; ❸ 통계학 및 머신러닝 자료/강의<br>
+      ❹ 도구(프레임워크 및 라이브러리) &nbsp;&nbsp; ❺ 데이터 관련 자격증
+    </p>
+
+    <p class="note">
+      그리고 KDT, 국비지원, 내일배움카드 등 AI 학습 지원, 검색 및 자연어처리 API, 웹앱 제작에 대해서도 언급할 것입니다.<br>
+      걱정하지 마세요. 지금은 이 모든 내용을 이해하려고 하지 않으셔도 됩니다.<br>
+      먼저 <strong>학습 단계를 확인</strong>해보러 갑시다.
+    </p>
+
+    <div class="btn-wrap">
+      <a href="level.html" class="btn-primary">Level Check</a>
+    </div>
+  </main>
 </body>
 </html>
 
